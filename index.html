@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check Indian CIN and LLPIN formats and decode their embedded information.">
+  <meta name="color-scheme" content="light">
+  <title>CIN Checker — Company &amp; LLP identifiers</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#checker-form">Skip to identifier input</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="CIN Checker home"><span class="brand-mark" aria-hidden="true">ID</span><span>CIN Checker</span></a>
+      <span class="local-note"><span class="local-dot" aria-hidden="true"></span> Local validation</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>Check company identifiers</h1>
+      <p>Validate CINs and LLPINs in bulk, identify formatting issues, and understand the information encoded in each identifier.</p>
+    </div>
+
+    <aside class="notice" aria-label="MCA verification limitation">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <div>
+        <strong>Format checks, not registration verification</strong>
+        <p id="mca-notice">Format and code checks only. Entity existence, registration status, and current details have not been verified against MCA records.</p>
+        <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">Visit MCA for official verification <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <section class="input-panel" aria-labelledby="input-heading">
+      <form id="checker-form" class="entry" tabindex="-1">
+        <div class="entry-heading">
+          <h2 id="input-heading">Enter identifiers</h2>
+          <button type="button" id="load-sample" class="text-button">Load sample</button>
+        </div>
+        <label for="identifiers" class="field-label">CINs / LLPINs</label>
+        <textarea id="identifiers" rows="7" aria-describedby="input-help form-error" aria-keyshortcuts="Control+Enter Meta+Enter" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="U72900UP2020PTC123456&#10;AAB-1234"></textarea>
+        <div class="input-meta"><span id="input-help">One identifier per line. Blank lines are ignored.</span><span id="line-count">0 entries</span></div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="primary-button" aria-controls="result-content">Check identifiers <span aria-hidden="true">→</span></button>
+          <button type="button" id="clear" class="secondary-button">Clear</button>
+          <span class="keyboard-hint">Ctrl / ⌘ + Enter to check</span>
+        </div>
+      </form>
+      <aside class="format-guide" aria-label="Identifier format reference">
+        <h2>Format reference</h2>
+        <div class="format-block">
+          <div class="format-title"><strong>CIN</strong><span>21 characters</span></div>
+          <div class="segment-example" aria-label="CIN example: U 72900 UP 2020 PTC 123456">
+            <span>U</span><span>72900</span><span>UP</span><span>2020</span><span>PTC</span><span>123456</span>
+          </div>
+          <p>Listing · Industry · State · Year · Company type · Registration number</p>
+        </div>
+        <div class="format-block">
+          <div class="format-title"><strong>LLPIN</strong><span>8 characters</span></div>
+          <code class="example-llp">AAB-1234</code>
+          <p>Three letters, a hyphen, four digits. State and year are not encoded.</p>
+        </div>
+        <p class="sample-note">Examples are illustrative and not verified MCA records.</p>
+        <a class="source-link" href="./SOURCES.md" target="_blank" rel="noopener">Validation sources &amp; assumptions <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="results-heading">
+        <h2 id="results-heading" tabindex="-1">Results</h2>
+        <span id="duplicate-summary" class="muted" hidden></span>
+      </div>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true">✓</span>
+        <h3 id="empty-title">Ready when you are</h3>
+        <p id="empty-message">Paste identifiers above and select Check identifiers to see the results.</p>
+      </div>
+      <div id="result-content" hidden>
+        <div class="summary-grid" aria-label="Validation summary">
+          <div class="summary-item"><span>Total checked</span><strong id="count-total">0</strong></div>
+          <div class="summary-item valid"><span>Valid format</span><strong id="count-valid">0</strong></div>
+          <div class="summary-item review"><span>Needs review</span><strong id="count-review">0</strong></div>
+          <div class="summary-item invalid"><span>Invalid</span><strong id="count-invalid">0</strong></div>
+        </div>
+        <div class="results-toolbar">
+          <div class="filters" role="group" aria-label="Filter results">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="valid_format" aria-pressed="false">Valid format</button>
+            <button type="button" data-filter="needs_review" aria-pressed="false">Needs review</button>
+            <button type="button" data-filter="invalid" aria-pressed="false">Invalid</button>
+          </div>
+          <span id="visible-count" class="muted"></span>
+        </div>
+        <div id="result-list"></div>
+      </div>
+      <p id="announcement" role="status" aria-live="polite" class="sr-only"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>Checks run in your browser. No registration lookup is performed.</div>
+  </footer>
+  <noscript><p class="noscript">JavaScript is required to validate identifiers locally.</p></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
